@@ -52,7 +52,7 @@ Add-Content -LiteralPath '.\artifacts\commands-inbox.jsonl' -Value '{"kind":"get
 dotnet '.\tools\Trainer.Probe\bin\Release\net10.0\Trainer.Probe.dll' --gameplay-steps '.\tools\Trainer.Probe\plans\solo-short-windows.json' --duration 300 --output '.\artifacts\solo-short-windows.jsonl'
 ```
 
-`--duration` 仍限制观测循环的**壁钟秒数**，等待菜单不会延长上限。到上限不再执行步骤，未完成计划返回非零退出码；到 `exit` 步骤可提前结束。连接及握手在观测窗口之前，结束时另留最多5秒尝试 `disableAll` 并核对回应。玩法计划即使一直等待、未执行修改，也会尝试这次清理；不能与 `--abrupt` 合用。与桌面窗口互斥使用；需要金币权限时另传本次有效备份的 `--token`。
+`--duration` 仍限制观测循环的**壁钟秒数**，等待菜单不会延长上限。到上限不再执行步骤，未完成计划返回非零退出码；到 `exit` 步骤可提前结束。连接及握手在观测窗口之前，结束时另留最多5秒尝试 `disableAll` 并核对回应。玩法计划即使一直等待、未执行修改，也会尝试这次清理；不能与 `--abrupt` 合用。与桌面窗口互斥使用。原生 2.1.1 可直接保存单人菜单的局外金币。启用「金币免消耗」或通过旧托管后端执行 `setGold` 时，传入本次有效备份的 `--token`。
 
 原生试点的 `plans/native-combat.json` 依次安排生命保护关闭/开启/关闭、2倍经验和2倍伤害，最后关闭全部并退出。先通过原生界面连接后端，再关闭窗口，使用该计划观测普通单人关卡；实验前备份当前进度。计划只切换功能，受击、拾取经验和武器命中仍需要在关卡中自然发生；检查 `native.<feature>.actualCalls` 与 HP/XP 前后值，不能把步骤执行成功当成效果通过。
 
