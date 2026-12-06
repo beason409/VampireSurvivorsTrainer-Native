@@ -6,7 +6,7 @@
 
 ## 普通使用者
 
-取得作者提供的 Windows x64 ZIP，完整解压后运行其中的 `VampireSurvivorsTrainer.exe`。默认完整版自带桌面运行时，解压即可运行；可选轻量版需要 .NET 10 Windows Desktop Runtime x64。两种包都包含同一套加载器和插件，不需要安装 .NET SDK、Visual Studio、Cheat Engine、Inkscape 或 Docker。
+取得作者提供的 Windows x64 ZIP，完整解压后运行其中的 `VampireSurvivorsTrainer.exe`。默认完整版自带桌面运行时，解压即可运行；可选轻量版需要 .NET 10 Windows Desktop Runtime x64。两种包都包含同一套加载器和插件，不需要安装 .NET SDK、Visual Studio、Cheat Engine 或 Inkscape。
 
 打包默认生成文件名带 `full` 的完整版；`./scripts/Package.ps1 -FrameworkDependent` 生成带 `lite` 的轻量版。轻量版仅复用系统桌面运行时，配套文件与功能相同。清单中的 `deploymentMode` 和 `runtimeRequirement` 记录部署方式。ZIP 使用标准 SmallestSize 压缩，并保留框架简体中文资源和默认英文；应用自己的中英文界面资源完整保留。
 
@@ -41,22 +41,9 @@ payload 准备后生成，并以 `TrustedPayloadCatalogPath` 构建属性嵌入 
 
 高频状态更新使用 `UiLocalization.SetText(control, source)`：保存原文，翻译后仅在最终显示内容变化时更新控件。不要在轮询中先赋中文再异步翻译；这会导致英文闪烁。桌面防闪测试检查相同状态重复刷新时的 `TextChanged` 与下拉框 `WM_PAINT` 计数，并验证变化读数与双语切换仍然正确。
 
-已还原依赖的本机工作区可加 `-SkipRestore`；未使用 `-IncludeProbeIntegration` 时，只运行 Probe 的解析及计时测试。此脚本包含 Windows 文件路径场景，非 Windows 主机上会明确拒绝；跨平台测试使用下述 Docker 命令，不将跳过写成通过。
+已还原依赖的本机工作区可加 `-SkipRestore`。省略 `-IncludeProbeIntegration` 时，Probe 只运行解析及计时测试。此脚本包含 Windows 文件路径场景，须在 Windows 上运行。
 
-`.github/workflows/source-checks.yml` 配置为在 GitHub 托管 Windows 主机执行相同检查，并在 Linux 主机运行下述 Docker 验证。实际结果以对应提交的公开工作流记录为准。工作流仅有源码读取权限；没有自托管执行器、发布权限或 Release 上传步骤，PR 也不会取得维护者本机游戏环境。
-
-## Docker 的范围
-
-Docker 只供开发者隔离执行可移植的策略与解析测试。它不承载 Windows 游戏窗口，不负责桌面启动或游戏内效果验证，使用者无需运行容器。
-
-```powershell
-docker build --progress=plain -t vs-trainer-portable-checks .
-docker run --rm --network none vs-trainer-portable-checks
-```
-
-Dockerfile 使用固定摘要的微软官方 SDK 镜像。`.dockerignore` 采用默认排除、逐项允许的上下文：只传入共享协议、实际运行时策略、Probe 解析代码和对应测试，不包含存档、安装记录、依赖缓存、账号设置、游戏二进制、游戏接口或完整插件。构建阶段需联网取得基础镜像及 .NET 引用包；测试运行阶段可以禁用网络。
-
-容器只以 `net10.0` 构建 Runtime 策略与 Probe `--offline-only` 测试，避免为不在本容器验证范围的插件 `net6.0` 还原引用包。它不运行 Core 的 Windows 文件路径/Steam 场景、跨进程 Windows 管道测试、WinForms 或实际战斗。Linux 容器成功不代表这些 Windows 与游戏内项目通过。
+`.github/workflows/source-checks.yml` 在 GitHub 托管 Windows 主机执行托管源码检查和原生检查。实际结果以对应提交的公开工作流记录为准。工作流仅有源码读取权限；没有自托管执行器、发布权限或 Release 上传步骤，PR 也不会取得维护者本机游戏环境。
 
 ## 原生版
 
@@ -77,4 +64,4 @@ Dockerfile 使用固定摘要的微软官方 SDK 镜像。`.dockerignore` 采用
 
 1.0.0 完整分发由维护者本机构建。公开 CI 使用隔离数据进行检查，真实游戏与生成的接口留在本机。
 
-官方参考：[GitHub .NET 构建](https://docs.github.com/en/actions/tutorials/build-and-test-code/net)、[GitHub Actions 完整提交固定](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions)、[微软 .NET 容器](https://learn.microsoft.com/en-us/dotnet/core/docker/build-container)。
+官方参考：[GitHub .NET 构建](https://docs.github.com/en/actions/tutorials/build-and-test-code/net)、[GitHub Actions 完整提交固定](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions)。

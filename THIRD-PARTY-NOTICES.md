@@ -47,4 +47,4 @@ BepInEx原始官方构建：[build 793 ZIP](https://builds.bepinex.dev/projects/
 
 ## 分析工具
 
-Cheat Engine、ILSpy曾用于开发分析，未包含在面向玩家的分发包中。它们拥有各自许可；仓库辅助脚本不是对这些工具许可的替代。Docker只用于开发或离线验证，不是运行本修改器的依赖。
+Cheat Engine、ILSpy曾用于开发分析，未包含在面向玩家的分发包中。它们拥有各自许可；仓库辅助脚本不是对这些工具许可的替代。

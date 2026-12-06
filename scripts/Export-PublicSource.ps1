@@ -157,7 +157,7 @@ function Add-Tree([string]$Directory, [string[]]$Extensions, [string[]]$Excluded
                 Assert-NoLinks $entry.FullName
                 $pending.Push($entry.FullName)
             }
-            elseif ($entry.Extension -in $Extensions -or $entry.Name -in @('LICENSE','Dockerfile')) {
+            elseif ($entry.Extension -in $Extensions -or $entry.Name -eq 'LICENSE') {
                 Assert-NoLinks $entry.FullName
                 Add-File ([IO.Path]::GetRelativePath($sourceRoot,$entry.FullName))
             }
@@ -178,14 +178,15 @@ Add-File 'native/evidence/resource-wallet-route.md'
 Add-File 'native/evidence/reward-route.md'
 Add-File 'native/evidence/game-speed-route.md'
 Add-File 'native/evidence/chest-animation-route.md'
-Add-Tree '.github' @('.yml','.yaml','.md','.json')
+Add-File '.github/workflows/source-checks.yml'
+Add-File '.github/workflows/native-release.yml'
 Add-Tree 'licenses' @('.md','.txt','.json','.ps1','.nuspec')
 Add-Tree 'config' @('.json')
 Add-File 'src/Trainer.Desktop/Assets/App.ico' 'src/Trainer.Desktop/Assets/App.ico' -OriginalIcon
 foreach ($script in @('Build.ps1','Build-Native.ps1','Verify-Native.ps1','Stage-NativeRelease.ps1','Package.ps1','Prepare-Dependencies.ps1','Generate-AppIcon.ps1','Generate-TrustedPayloadCatalog.ps1','Verify-Release.ps1','Verify-Source.ps1','Export-PublicSource.ps1')) {
     Add-File ('scripts/' + $script)
 }
-foreach ($file in @('LICENSE','THIRD-PARTY-NOTICES.md','global.json','Directory.Build.props','.gitignore','.gitattributes','.dockerignore','Dockerfile','VampireSurvivorsTrainer.sln')) { Add-File $file }
+foreach ($file in @('LICENSE','THIRD-PARTY-NOTICES.md','global.json','Directory.Build.props','.gitignore','.gitattributes','VampireSurvivorsTrainer.sln')) { Add-File $file }
 $legacyPublicDocs = Test-Path -LiteralPath (Join-Path $sourceRoot 'docs/public') -PathType Container
 if ($legacyPublicDocs) {
     # A partial legacy layout must fail rather than fall back to private root docs.
@@ -202,6 +203,7 @@ else {
     Add-File 'README.md'
     Add-File 'VALIDATION.md'
     Add-File 'docs/index.html'
+    Add-File 'docs/en/index.html'
     Add-File 'docs/images/features.png' 'docs/images/features.png' -PreviewPng
     Add-File 'docs/images/native-zh-CN.png' 'docs/images/native-zh-CN.png' -PreviewPng
     Add-File 'docs/images/native-en.png' 'docs/images/native-en.png' -PreviewPng

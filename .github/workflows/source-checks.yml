@@ -45,18 +45,6 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-  portable-container:
-    name: Linux portable policy checks
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - name: Check out source
-        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
-        with:
-          persist-credentials: false
-      - name: Build and execute the portable tests
-        run: docker build --progress=plain -t vs-trainer-portable-checks .
-
   windows-native:
     name: Windows native client and isolated fixtures
     runs-on: windows-2022
