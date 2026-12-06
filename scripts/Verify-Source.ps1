@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 Set-Location -LiteralPath $projectRoot
-if (-not $IsWindows) { throw 'This source check includes Windows filesystem fixtures. Use the Docker portable checks on a non-Windows host.' }
+if (-not $IsWindows) { throw 'This source check requires Windows because it includes Windows filesystem fixtures.' }
 $env:DOTNET_CLI_HOME = Join-Path $projectRoot '.dotnet'
 $env:NUGET_PACKAGES = Join-Path $projectRoot 'dependencies/nuget'
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'

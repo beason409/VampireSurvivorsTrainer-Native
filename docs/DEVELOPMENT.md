@@ -1,6 +1,6 @@
 # 后续开发与 GitHub 同步
 
-在从 GitHub 克隆的仓库内修改源码。Git 负责版本和同步，Docker 负责运行容器检查，两者不需要账号绑定。
+在从 GitHub 克隆的仓库内修改源码，通过 Git 管理版本并同步改动。
 
 ## 一次迭代
 
@@ -22,7 +22,7 @@ git commit -m "Describe the change"
 git push -u origin HEAD
 ```
 
-在 GitHub 创建 Pull Request。CI 也会从干净 checkout 执行导出，检查仓库能否再次生成公开源码快照。Windows 和 Linux 检查通过后合并到 `main`，本地再运行 `git switch main` 和 `git pull --ff-only`。保存文件不会自动推送，合并也不会自动发布正式版。
+在 GitHub 创建 Pull Request。CI 也会从干净 checkout 执行导出，检查仓库能否再次生成公开源码快照。Windows 托管源码和原生检查通过后合并到 `main`，本地再运行 `git switch main` 和 `git pull --ff-only`。保存文件不会自动推送，合并也不会自动发布正式版。
 
 ## 本地检查
 
@@ -33,14 +33,11 @@ Windows 源码与桌面检查使用 PowerShell 7 和仓库指定的 .NET SDK：
 ./tests/Release.Tests.ps1
 ```
 
-Docker Desktop 只需在运行下面的检查时开启。从仓库根目录执行：
+原生版在 Windows 上运行以下检查：
 
 ```powershell
-docker build --progress=plain -t vs-trainer-portable-checks .
-docker run --rm --network none vs-trainer-portable-checks
+./scripts/Verify-Native.ps1 -SizeOptimization
 ```
-
-这个容器运行 Runtime 和 Probe 的可移植测试；Windows 窗口、原生管道和完整插件仍在 Windows 上检查。不需要 Compose、监听端口或常驻服务，也不用把整个本机工作区挂进容器。源码改动后需重新构建镜像。
 
 ## 本机配置与发布
 
